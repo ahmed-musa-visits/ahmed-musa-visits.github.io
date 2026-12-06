@@ -191,9 +191,11 @@ function homeView(v){fixCm(db);
 var VU="https://ahmed-musa-visits.github.io/visits/";
 var vkTried=false,vkBusy=false,vkMsg="";
 var DAR={Sat:"السبت",Sun:"الأحد",Mon:"الاثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس"};
-function vkParse(s){var m=String(s).replace(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").match(/^(AKfy[A-Za-z0-9_-]{20,}?)\.([a-z0-9]{10})$/);return m?{id:m[1],k:m[2]}:null}
+function vkClean(s){return String(s).replace(/[\u201C\u201D\u201E\u201F\u00AB\u00BB\u2033]/g,'"').replace(/[\u2018\u2019\u201A\u201B\u2032]/g,"'").replace(/[\s\u00A0\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"")}
+function vkParse(s){var c=vkClean(s);var m=c.match(/(AKfy[A-Za-z0-9_-]{20,})\.([a-z0-9]{10})(?![A-Za-z0-9])/);return m?{id:m[1],k:m[2]}:null}
+function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ١١ · v11"}
 function isVk(d){return d&&typeof d.vk=="string"&&!d.east&&!d.west&&!d.comp&&!d.wk}
-function mergeVk(d){var p=vkParse(d.vk);if(!p){alert("رمز الربط غير صحيح");return}db.vk=p;db.vc=null;vkTried=false;return save().then(render)}
+function mergeVk(d){var p=vkParse(d.vk);if(!p){alert(vkErr(d.vk));return}db.vk=p;db.vc=null;vkTried=false;return save().then(render)}
 function vkLoad(){var p=db.vk;if(!p||vkBusy)return;vkBusy=true;vkMsg="جارٍ التحديث...";var u="https://script.google.com/macros/s/"+p.id+"/exec?a=mine&k="+encodeURIComponent(p.k);
  fetch(u).then(function(r){return r.json()}).then(function(j){vkBusy=false;
   if(j&&j.ok){db.vc={t:Date.now(),rows:(j.mine||[]).map(function(x){return{d:x.d,n:x.name,t:x.t}})};vkMsg="";save();render()}
@@ -212,7 +214,7 @@ function visView(v){fixCm(db);var h='<div class="top"><div><h1>'+WINGS[1]+'</h1>
  if(db.vk)h+='<div class="foot"><button class="btn l" id="vkc">تغيير الرمز</button></div>';
  v.innerHTML=h;bindChips(v);
  var r=document.getElementById("vkr");if(r)r.onclick=vkLoad;
- var sv=document.getElementById("vks");if(sv)sv.onclick=function(){var p=vkParse(document.getElementById("vkt").value);if(!p){alert("رمز الربط غير صحيح. الصقه كاملًا.");return}db.vk=p;db.vc=null;vkTried=false;save().then(render)};
+ var sv=document.getElementById("vks");if(sv)sv.onclick=function(){var tv=document.getElementById("vkt").value;var p=vkParse(tv);if(!p){alert(vkErr(tv));return}db.vk=p;db.vc=null;vkTried=false;save().then(render)};
  var cc=document.getElementById("vkc");if(cc)cc.onclick=function(){if(confirm("حذف رمز الربط من الغرفة؟")){db.vk=null;db.vc=null;save().then(render)}};
  if(db.vk&&!vkTried){vkTried=true;vkLoad()}}
 var cOpen=null;
@@ -264,7 +266,7 @@ document.getElementById("imp").onchange=function(e){var f=e.target.files[0];e.ta
 function cleanText(t){t=String(t).replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").replace(/\u00A0/g," ");
  t=t.replace(/^\s*\[[^\]\n]{3,40}\]\s[^\n:]{0,40}:\s?/gm,"").replace(/^\s*\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4},?\s+\d{1,2}:\d{2}(\s?[AaPp][Mm])?\s*[-\u2013]\s[^\n:]{0,40}:\s?/gm,"");
  t=t.replace(/[\r\n\u2028\u2029]+/g,"");var i=t.indexOf("{"),j=t.lastIndexOf("}");return i<0||j<i?"":t.slice(i,j+1)}
-var VER="v10";
+var VER="v11";
 function bad(raw,c,why){BADF=true;var r=String(raw);alert("ملف غير صالح ("+why+")\nالنص الأصلي: "+r.length+" حرفًا\nبعد التنظيف: "+c.length+" حرفًا\nأول ١٠: "+c.slice(0,10)+"\nآخر ١٠: "+c.slice(-10)+"\nالإصدار: "+VER)}
 function handleText(t){var d,c=cleanText(t);try{d=JSON.parse(c)}catch(x){bad(t,c,"JSON");return}
  if(isVk(d)){if(!db||impMode=="setup"){alert("افتح الغرفة أولًا");return}mergeVk(d)}
@@ -289,4 +291,4 @@ function useImported(d,k,sl){
   salt=sl||crypto.getRandomValues(new Uint8Array(16));var p=k?Promise.resolve(k):derive(pw,salt);p.then(function(kk){ck=kk;db=d;return save()}).then(function(){document.getElementById("lk").className="lock";render()});return}
  if(confirm("استبدال بيانات المعلمين بالنسخة؟ المسابقات واللجان لا تتأثر.")){["west","east"].forEach(function(a){if(!d[a].length)d[a]=db[a]});if(!d.comp.length)d.comp=db.comp||[];d.vk=d.vk||db.vk;d.vc=d.vc||db.vc;fixCm(d);var e=db.cm||{};["centers","rap","act"].forEach(function(k){if(!d.cm[k].length)d.cm[k]=e[k]||[]});if(!Object.keys(d.hm).length)d.hm=db.hm||{};db=d;save().then(render)}}
 lockUI();
-</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ١٠ · v10</div></body></html>
+</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ١١ · v11</div></body></html>
