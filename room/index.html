@@ -231,7 +231,10 @@ document.getElementById("sv").onclick=function(){var n=document.getElementById("
  save();document.getElementById("md").className="modal";render()};
 function exp(){enc(ck,db).then(function(o){o.salt=b64(salt);o.v=2;var b=new Blob([JSON.stringify(o)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mukhtass-room-backup.json";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)})}
 document.getElementById("imp").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){handleText(rd.result)};rd.readAsText(f)};
-function handleText(t){var d;t=String(t);var i=t.indexOf("{"),j=t.lastIndexOf("}");try{d=JSON.parse(t.slice(i,j+1))}catch(x){alert("ملف غير صالح");return}
+function cleanText(t){t=String(t).replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").replace(/\u00A0/g," ");
+ t=t.replace(/^\s*\[[^\]\n]{3,40}\]\s[^\n:]{0,40}:\s?/gm,"").replace(/^\s*\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4},?\s+\d{1,2}:\d{2}(\s?[AaPp][Mm])?\s*[-\u2013]\s[^\n:]{0,40}:\s?/gm,"");
+ t=t.replace(/[\r\n\u2028\u2029]+/g,"");var i=t.indexOf("{"),j=t.lastIndexOf("}");return i<0||j<i?"":t.slice(i,j+1)}
+function handleText(t){var d,c=cleanText(t);try{d=JSON.parse(c)}catch(x){alert("ملف غير صالح. وصل "+c.length+" حرفًا. تأكد أنك نسخت كل الأجزاء بالترتيب ولصقتها معًا");return}
  if(isComp(d)){if(!db||impMode=="setup"){alert("افتح الغرفة أولًا ثم استرجع ملف المسابقات");return}mergeComp(d)}
  else if(validDb(d)){useImported(d,null,null)}
  else if(d&&d.ct&&d.iv&&d.salt){var pw=prompt("كلمة سر هذه النسخة:");if(!pw)return;var sl=ub(d.salt);derive(pw,sl).then(function(k){return dec(k,d).then(function(x){if(!validDb(x))throw 0;useImported(x,k,sl)})}).catch(function(){alert("كلمة السر غير صحيحة أو الملف تالف")})}
@@ -241,6 +244,6 @@ var _r=render;render=function(){_r();var f=document.querySelector(".foot");if(f&
 function useImported(d,k,sl){
  if(impMode=="setup"){var pw=prompt(k?"اكتب كلمة سر النسخة، ستصير كلمة سر الغرفة:":"اختر كلمة سر للغرفة (٨ أحرف على الأقل):");if(!pw||pw.length<8){alert("كلمة السر أقل من ٨ أحرف");return}
   salt=sl||crypto.getRandomValues(new Uint8Array(16));var p=k?Promise.resolve(k):derive(pw,salt);p.then(function(kk){ck=kk;db=d;return save()}).then(function(){document.getElementById("lk").className="lock";render()});return}
- if(confirm("استبدال البيانات الحالية بالنسخة؟")){db=d;save().then(render)}}
+ if(confirm("استبدال بيانات المعلمين بالنسخة؟ المسابقات واللجان لا تتأثر.")){["west","east"].forEach(function(a){if(!d[a].length)d[a]=db[a]});if(!d.comp.length)d.comp=db.comp||[];fixCm(d);var e=db.cm||{};["centers","rap","act"].forEach(function(k){if(!d.cm[k].length)d.cm[k]=e[k]||[]});if(!Object.keys(d.hm).length)d.hm=db.hm||{};db=d;save().then(render)}}
 lockUI();
 </script></body></html>
