@@ -234,18 +234,28 @@ document.getElementById("imp").onchange=function(e){var f=e.target.files[0];e.ta
 function cleanText(t){t=String(t).replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").replace(/\u00A0/g," ");
  t=t.replace(/^\s*\[[^\]\n]{3,40}\]\s[^\n:]{0,40}:\s?/gm,"").replace(/^\s*\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4},?\s+\d{1,2}:\d{2}(\s?[AaPp][Mm])?\s*[-\u2013]\s[^\n:]{0,40}:\s?/gm,"");
  t=t.replace(/[\r\n\u2028\u2029]+/g,"");var i=t.indexOf("{"),j=t.lastIndexOf("}");return i<0||j<i?"":t.slice(i,j+1)}
-var VER="v7";
-function bad(raw,c,why){var r=String(raw);alert("ملف غير صالح ("+why+")\nالنص الأصلي: "+r.length+" حرفًا\nبعد التنظيف: "+c.length+" حرفًا\nأول ١٠: "+c.slice(0,10)+"\nآخر ١٠: "+c.slice(-10)+"\nالإصدار: "+VER)}
+var VER="v8";
+function bad(raw,c,why){BADF=true;var r=String(raw);alert("ملف غير صالح ("+why+")\nالنص الأصلي: "+r.length+" حرفًا\nبعد التنظيف: "+c.length+" حرفًا\nأول ١٠: "+c.slice(0,10)+"\nآخر ١٠: "+c.slice(-10)+"\nالإصدار: "+VER)}
 function handleText(t){var d,c=cleanText(t);try{d=JSON.parse(c)}catch(x){bad(t,c,"JSON");return}
  if(isComp(d)){if(!db||impMode=="setup"){alert("افتح الغرفة أولًا ثم استرجع ملف المسابقات");return}mergeComp(d)}
  else if(validDb(d)){useImported(d,null,null)}
  else if(d&&d.ct&&d.iv&&d.salt){var pw=prompt("كلمة سر هذه النسخة:");if(!pw)return;var sl=ub(d.salt);derive(pw,sl).then(function(k){return dec(k,d).then(function(x){if(!validDb(x))throw 0;useImported(x,k,sl)})}).catch(function(){alert("كلمة السر غير صحيحة أو الملف تالف")})}
  else bad(t,c,"keys: "+Object.keys(d||{}).join(","))}
-function pasteUI(){var o=document.createElement("div");o.className="modal o";o.innerHTML='<div class="box"><h3>لصق نص النسخة</h3><textarea id="pt" rows="8" style="width:100%;border:1.5px solid var(--gold);border-radius:12px;padding:10px;font-family:inherit;font-size:14px" placeholder="الصق هنا النص الذي نسخته"></textarea><div class="r"><button class="btn" id="pok">استيراد</button><button class="btn l" id="pcn">إلغاء</button></div></div>';document.body.appendChild(o);document.getElementById("pcn").onclick=function(){o.remove()};document.getElementById("pok").onclick=function(){var t=document.getElementById("pt").value;if(!t.trim())return;o.remove();impMode="main";handleText(t)}}
+var PB="",PN=0,BADF=false;
+function pasteUI(){var o=document.createElement("div");o.className="modal o";
+ o.innerHTML='<div class="box"><h3>لصق نص النسخة</h3><p style="font-size:14px;line-height:1.7;margin-bottom:8px">١. الصق الجزء الأول، ثم اضغط «إضافة جزء».<br>٢. كرر لكل جزء بالترتيب.<br>٣. بعد آخر جزء اضغط «استيراد».</p><div id="pi" style="font-weight:800;color:#8a6f2a;margin-bottom:6px"></div><textarea id="pt" rows="5" style="width:100%;border:1.5px solid var(--gold);border-radius:12px;padding:10px;font-family:inherit;font-size:14px" placeholder="الصق هنا"></textarea><div id="pc" style="font-size:13px;margin-top:4px"></div><div class="r" style="flex-wrap:wrap"><button class="btn l" id="pad">إضافة جزء</button><button class="btn" id="pok">استيراد</button><button class="btn l" id="pcl">مسح الكل</button><button class="btn l" id="pcn">إلغاء</button></div></div>';
+ document.body.appendChild(o);var pt=document.getElementById("pt");
+ function info(){document.getElementById("pi").textContent="المحفوظ: "+ar(PN)+" أجزاء، "+ar(PB.length)+" حرفًا";document.getElementById("pc").textContent="في الصندوق الآن: "+ar(pt.value.length)+" حرفًا"}
+ info();pt.oninput=info;
+ document.getElementById("pad").onclick=function(){if(!pt.value.trim())return;PB+=pt.value;PN++;pt.value="";info()};
+ document.getElementById("pcl").onclick=function(){PB="";PN=0;pt.value="";info()};
+ document.getElementById("pcn").onclick=function(){o.remove()};
+ document.getElementById("pok").onclick=function(){var t=PB+pt.value;if(!t.trim())return;o.remove();impMode="main";if(handleTextW(t)){PB="";PN=0}}}
+function handleTextW(t){BADF=false;handleText(t);return !BADF}
 var _r=render;render=function(){_r();var f=document.querySelector(".foot");if(f&&!document.getElementById("ps")){var b=document.createElement("button");b.className="btn l";b.id="ps";b.textContent="لصق نص";b.onclick=pasteUI;f.appendChild(b)}};
 function useImported(d,k,sl){
  if(impMode=="setup"){var pw=prompt(k?"اكتب كلمة سر النسخة، ستصير كلمة سر الغرفة:":"اختر كلمة سر للغرفة (٨ أحرف على الأقل):");if(!pw||pw.length<8){alert("كلمة السر أقل من ٨ أحرف");return}
   salt=sl||crypto.getRandomValues(new Uint8Array(16));var p=k?Promise.resolve(k):derive(pw,salt);p.then(function(kk){ck=kk;db=d;return save()}).then(function(){document.getElementById("lk").className="lock";render()});return}
  if(confirm("استبدال بيانات المعلمين بالنسخة؟ المسابقات واللجان لا تتأثر.")){["west","east"].forEach(function(a){if(!d[a].length)d[a]=db[a]});if(!d.comp.length)d.comp=db.comp||[];fixCm(d);var e=db.cm||{};["centers","rap","act"].forEach(function(k){if(!d.cm[k].length)d.cm[k]=e[k]||[]});if(!Object.keys(d.hm).length)d.hm=db.hm||{};db=d;save().then(render)}}
 lockUI();
-</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٧ · v7</div></body></html>
+</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٨ · v8</div></body></html>
