@@ -65,6 +65,8 @@ h1{font-size:30px;font-weight:800}.sub{font-size:13px;color:#8a6f2a;font-weight:
 .h2{font-size:20px;margin:18px 0 8px;position:relative}.wc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;position:relative}
 .wcard{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:12px;text-align:right;font-family:inherit;color:var(--navy);cursor:pointer}.wcard div{display:flex;align-items:center;gap:8px}.wcard em{font-style:normal;background:var(--navy);color:var(--gl);border-radius:8px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800}.wcard b{font-size:16px}.wcard p{font-size:12px;color:#6b5a22;margin-top:8px;line-height:1.6}
 .nav.home b{font-size:18px}
+.lkc{margin-top:16px;background:#fff;border:1.5px solid var(--gold);border-radius:16px;padding:20px}.lkc b{font-size:22px}.lkc p{margin:10px 0 14px;font-size:16px;line-height:1.7;font-weight:600}.lkb{display:inline-block;text-decoration:none;padding:12px 28px}.lkn{margin-top:12px;font-size:13px;color:#8a6f2a;font-weight:700}.lku{margin-top:4px;font-size:12px;color:#6b5a22;direction:ltr;text-align:right;word-break:break-all}
+.vkl{margin-top:12px}.vkr{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eadfb8}.vkr span{font-weight:800;color:var(--navy);min-width:74px}.vkr p{flex:1;margin:0;font-size:14px;line-height:1.5}.vkr em{font-style:normal;color:#8a6f2a;font-weight:700;font-size:13px;white-space:nowrap}
 .cl{margin-top:14px;position:relative;display:flex;flex-direction:column;gap:12px}
 .cc{background:#fff;border:1.5px solid var(--gold);border-radius:16px;overflow:hidden}
 .ch{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:none;border:0;font-family:inherit;color:var(--navy);text-align:right;cursor:pointer}
@@ -102,7 +104,7 @@ h1{font-size:30px;font-weight:800}.sub{font-size:13px;color:#8a6f2a;font-weight:
 <script>
 var WINGS=["المعلومات والبيانات","جدول الزيارات والمتابعة","الإشراف التربوي","المسابقات","لجنة الرياضيات في المنطقة"];
 var SUBS=[["بيانات المعلمين","الاختبارات والتقويم","نماذج وكشوف"],["جدول الأسبوع","الزيارات الصفية","المتابعة بعد الزيارة"],["النشرات التربوية","الخطط العلاجية والإثرائية","أوراق العمل وأدلة المعلم","تبادل الخبرات"],["مسابقات الطلبة","مسابقات المعلمين"],["اللجان المدرسية"]];
-var BUILT={"0-0":1,"3-0":1,"3-1":1,"4-0":1};var sb=[0,0,0,0,0];
+var BUILT={"1-0":1,"0-0":1,"3-0":1,"3-1":1,"4-0":1};var sb=[0,0,0,0,0];
 function chips(){return '<div class="chips">'+SUBS[cur].map(function(n,i){var b=BUILT[cur+"-"+i];return '<button class="chip'+(sb[cur]==i?' on':'')+'" data-s="'+i+'">'+(b?'':'<small>قريبًا</small>')+n+'</button>'}).join("")+'</div>'}
 function bindChips(v){[].forEach.call(v.querySelectorAll("[data-s]"),function(b){b.onclick=function(){sb[cur]=+b.dataset.s;render()}})}
 var AR="٠١٢٣٤٥٦٧٨٩";function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d]})}
@@ -141,10 +143,11 @@ function nav(){document.getElementById("navs").innerHTML='<button class="nav hom
  [].forEach.call(document.querySelectorAll(".sub1 [data-j]"),function(b){b.onclick=function(){sb[cur]=+b.dataset.j;render()}});
  [].forEach.call(document.querySelectorAll(".nav"),function(b){b.onclick=function(){cur=+b.dataset.i;render()}})}
 function schools(l){var m={};l.forEach(function(r){m[r.s]=1});return Object.keys(m).sort(function(a,b){return a.localeCompare(b,"ar")})}
-function render(){if(!db)return;nav();var v=document.getElementById("view");
+function render(){if(!db)return;nav();if(cur!=1)vkTried=false;var v=document.getElementById("view");
  if(cur==-1){homeView(v);return}
  if(cur==3){compView(v);return}
  if(cur==4&&sb[4]==0){cmView(v);return}
+ if(cur==1&&sb[1]==0){visView(v);return}
  if(cur!=0||sb[0]!=0){v.innerHTML='<div class="top"><div><h1>'+WINGS[cur]+'</h1><div class="sub">'+SUBS[cur][sb[cur]]+'</div></div></div>'+chips()+'<div class="soon">قريبًا</div>';bindChips(v);return}
  var L=db[area],all=L;var ss=schools(L);if(sf&&ss.indexOf(sf)<0)sf="";
  var nq=norm(q);var rows=L.filter(function(r){return(!sf||r.s==sf)&&(!nq||norm(r.n+" "+r.s+" "+r.c).indexOf(nq)>=0)});
@@ -185,6 +188,33 @@ function homeView(v){fixCm(db);
  document.getElementById("q2").onclick=function(){go(3,0,"cadd")};
  document.getElementById("q3").onclick=function(){go(4,0);var b=document.querySelector("[data-a=centers]");if(b)b.click()};
  document.getElementById("q4").onclick=exp}
+var VU="https://ahmed-musa-visits.github.io/visits/";
+var vkTried=false,vkBusy=false,vkMsg="";
+var DAR={Sat:"السبت",Sun:"الأحد",Mon:"الاثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس"};
+function vkParse(s){var m=String(s).replace(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").match(/^(AKfy[A-Za-z0-9_-]{20,}?)\.([a-z0-9]{10})$/);return m?{id:m[1],k:m[2]}:null}
+function isVk(d){return d&&typeof d.vk=="string"&&!d.east&&!d.west&&!d.comp&&!d.wk}
+function mergeVk(d){var p=vkParse(d.vk);if(!p){alert("رمز الربط غير صحيح");return}db.vk=p;db.vc=null;vkTried=false;return save().then(render)}
+function vkLoad(){var p=db.vk;if(!p||vkBusy)return;vkBusy=true;vkMsg="جارٍ التحديث...";var u="https://script.google.com/macros/s/"+p.id+"/exec?a=mine&k="+encodeURIComponent(p.k);
+ fetch(u).then(function(r){return r.json()}).then(function(j){vkBusy=false;
+  if(j&&j.ok){db.vc={t:Date.now(),rows:(j.mine||[]).map(function(x){return{d:x.d,n:x.name,t:x.t}})};vkMsg="";save();render()}
+  else{vkMsg=j&&j.err=="locked"?"مقفل مؤقتًا بعد محاولات خاطئة. جرّب بعد ربع ساعة.":"رمز الربط غير مقبول. اضغط «تغيير الرمز» وأدخله من جديد.";render()}
+ }).catch(function(){vkBusy=false;vkMsg="تعذر الاتصال. هذا آخر ما تم حفظه.";render()})}
+function visView(v){fixCm(db);var h='<div class="top"><div><h1>'+WINGS[1]+'</h1><div class="sub">'+SUBS[1][0]+'</div></div>'+(db.vk?'<button class="btn" id="vkr">تحديث</button>':'')+'</div>'+chips();
+ if(!db.vk){h+='<div class="lkc"><b>ربط جدولك من برنامج الزيارات</b><p>الصق «رمز الربط» الذي تحصل عليه، ثم اضغط حفظ. الرمز يُحفظ مشفرًا داخل الغرفة فقط.</p><textarea id="vkt" rows="3" style="width:100%;border:1.5px solid var(--gold);border-radius:12px;padding:10px;font-family:inherit;font-size:14px;direction:ltr" placeholder="الصق الرمز هنا"></textarea><div class="r2" style="margin-top:10px"><button class="btn" id="vks">حفظ</button></div></div>'}
+ else{var c=db.vc;h+='<div class="lkc"><b>جدولي من برنامج الزيارات</b>';
+  if(vkMsg)h+='<div class="lkn" style="font-size:15px">'+esc(vkMsg)+'</div>';
+  if(c&&c.rows&&c.rows.length){h+='<div class="vkl">';c.rows.forEach(function(r){h+='<div class="vkr"><span>'+esc(DAR[r.d]||r.d)+'</span><p>'+esc(r.n)+'</p><em>'+ar(String(r.t).split('-').join(' إلى '))+'</em></div>'});h+='</div>'}
+  else if(c)h+='<p>لا توجد زيارات محجوزة باسمك في البرنامج.</p>';
+  else if(!vkBusy&&!vkMsg)h+='<p>اضغط تحديث.</p>';
+  if(c){var d=new Date(c.t);h+='<div class="lkn">آخر تحديث: '+ar(d.getHours())+':'+ar(("0"+d.getMinutes()).slice(-2))+' · '+ar(d.getDate()+"/"+(d.getMonth()+1))+'</div>'}
+  h+='<div class="lkn">تقرأ الغرفة جدولك أنت فقط. التعديل يتم في البرنامج نفسه.</div></div>'}
+ h+='<div class="lkc"><b>برنامج زيارات المختصين</b><p>لحجز المراكز وتعديل جدولك.</p><a class="btn lkb" href="'+VU+'" target="_blank" rel="noopener">فتح برنامج الزيارات</a></div>';
+ if(db.vk)h+='<div class="foot"><button class="btn l" id="vkc">تغيير الرمز</button></div>';
+ v.innerHTML=h;bindChips(v);
+ var r=document.getElementById("vkr");if(r)r.onclick=vkLoad;
+ var sv=document.getElementById("vks");if(sv)sv.onclick=function(){var p=vkParse(document.getElementById("vkt").value);if(!p){alert("رمز الربط غير صحيح. الصقه كاملًا.");return}db.vk=p;db.vc=null;vkTried=false;save().then(render)};
+ var cc=document.getElementById("vkc");if(cc)cc.onclick=function(){if(confirm("حذف رمز الربط من الغرفة؟")){db.vk=null;db.vc=null;save().then(render)}};
+ if(db.vk&&!vkTried){vkTried=true;vkLoad()}}
 var cOpen=null;
 function cg(c){return c.g||(c.id=="c-dec"?"t":"s")}
 function compView(v){var all=db.comp||[],g=sb[3]==1?"t":"s",C=all.filter(function(c){return cg(c)==g});
@@ -234,10 +264,11 @@ document.getElementById("imp").onchange=function(e){var f=e.target.files[0];e.ta
 function cleanText(t){t=String(t).replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").replace(/\u00A0/g," ");
  t=t.replace(/^\s*\[[^\]\n]{3,40}\]\s[^\n:]{0,40}:\s?/gm,"").replace(/^\s*\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4},?\s+\d{1,2}:\d{2}(\s?[AaPp][Mm])?\s*[-\u2013]\s[^\n:]{0,40}:\s?/gm,"");
  t=t.replace(/[\r\n\u2028\u2029]+/g,"");var i=t.indexOf("{"),j=t.lastIndexOf("}");return i<0||j<i?"":t.slice(i,j+1)}
-var VER="v8";
+var VER="v10";
 function bad(raw,c,why){BADF=true;var r=String(raw);alert("ملف غير صالح ("+why+")\nالنص الأصلي: "+r.length+" حرفًا\nبعد التنظيف: "+c.length+" حرفًا\nأول ١٠: "+c.slice(0,10)+"\nآخر ١٠: "+c.slice(-10)+"\nالإصدار: "+VER)}
 function handleText(t){var d,c=cleanText(t);try{d=JSON.parse(c)}catch(x){bad(t,c,"JSON");return}
- if(isComp(d)){if(!db||impMode=="setup"){alert("افتح الغرفة أولًا ثم استرجع ملف المسابقات");return}mergeComp(d)}
+ if(isVk(d)){if(!db||impMode=="setup"){alert("افتح الغرفة أولًا");return}mergeVk(d)}
+ else if(isComp(d)){if(!db||impMode=="setup"){alert("افتح الغرفة أولًا ثم استرجع ملف المسابقات");return}mergeComp(d)}
  else if(validDb(d)){useImported(d,null,null)}
  else if(d&&d.ct&&d.iv&&d.salt){var pw=prompt("كلمة سر هذه النسخة:");if(!pw)return;var sl=ub(d.salt);derive(pw,sl).then(function(k){return dec(k,d).then(function(x){if(!validDb(x))throw 0;useImported(x,k,sl)})}).catch(function(){alert("كلمة السر غير صحيحة أو الملف تالف")})}
  else bad(t,c,"keys: "+Object.keys(d||{}).join(","))}
@@ -256,6 +287,6 @@ var _r=render;render=function(){_r();var f=document.querySelector(".foot");if(f&
 function useImported(d,k,sl){
  if(impMode=="setup"){var pw=prompt(k?"اكتب كلمة سر النسخة، ستصير كلمة سر الغرفة:":"اختر كلمة سر للغرفة (٨ أحرف على الأقل):");if(!pw||pw.length<8){alert("كلمة السر أقل من ٨ أحرف");return}
   salt=sl||crypto.getRandomValues(new Uint8Array(16));var p=k?Promise.resolve(k):derive(pw,salt);p.then(function(kk){ck=kk;db=d;return save()}).then(function(){document.getElementById("lk").className="lock";render()});return}
- if(confirm("استبدال بيانات المعلمين بالنسخة؟ المسابقات واللجان لا تتأثر.")){["west","east"].forEach(function(a){if(!d[a].length)d[a]=db[a]});if(!d.comp.length)d.comp=db.comp||[];fixCm(d);var e=db.cm||{};["centers","rap","act"].forEach(function(k){if(!d.cm[k].length)d.cm[k]=e[k]||[]});if(!Object.keys(d.hm).length)d.hm=db.hm||{};db=d;save().then(render)}}
+ if(confirm("استبدال بيانات المعلمين بالنسخة؟ المسابقات واللجان لا تتأثر.")){["west","east"].forEach(function(a){if(!d[a].length)d[a]=db[a]});if(!d.comp.length)d.comp=db.comp||[];d.vk=d.vk||db.vk;d.vc=d.vc||db.vc;fixCm(d);var e=db.cm||{};["centers","rap","act"].forEach(function(k){if(!d.cm[k].length)d.cm[k]=e[k]||[]});if(!Object.keys(d.hm).length)d.hm=db.hm||{};db=d;save().then(render)}}
 lockUI();
-</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٨ · v8</div></body></html>
+</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ١٠ · v10</div></body></html>
