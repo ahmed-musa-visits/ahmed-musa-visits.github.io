@@ -200,18 +200,19 @@ var vkTried=false,vkBusy=false,vkMsg="";
 var DAR={Sat:"السبت",Sun:"الأحد",Mon:"الاثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس"};
 function vkClean(s){return String(s).replace(/[\u201C\u201D\u201E\u201F\u00AB\u00BB\u2033]/g,'"').replace(/[\u2018\u2019\u201A\u201B\u2032]/g,"'").replace(/[\s\u00A0\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"")}
 function vkParse(s){var c=vkClean(s);var m=c.match(/(AKfy[A-Za-z0-9_-]{20,})\.([a-z0-9]{10})(?![A-Za-z0-9])/);return m?{id:m[1],k:m[2]}:null}
-function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ٢٢ · v22"}
+function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ٢٣ · v23"}
 function isVk(d){return d&&typeof d.vk=="string"&&!d.east&&!d.west&&!d.comp&&!d.wk}
 function mergeVk(d){var p=vkParse(d.vk);if(!p){alert(vkErr(d.vk));return}db.vk=p;db.vc=null;vkTried=false;return save().then(render)}
 function vkLoad(){var p=db.vk;if(!p||vkBusy)return;vkBusy=true;vkMsg="جارٍ التحديث...";var u="https://script.google.com/macros/s/"+p.id+"/exec?a=mine&k="+encodeURIComponent(p.k);
- fetch(u).then(function(r){return r.json()}).then(function(j){vkBusy=false;
-  if(j&&j.ok){db.vc={t:Date.now(),rows:(j.mine||[]).map(function(x){return{d:x.d,n:x.name,t:x.t}})};vkMsg="";save();render()}
-  else{vkMsg=j&&j.err=="locked"?"مقفل مؤقتًا بعد محاولات خاطئة. جرّب بعد ربع ساعة.":"رمز الربط غير مقبول. اضغط «تغيير الرمز» وأدخله من جديد.";render()}
- }).catch(function(){vkBusy=false;vkMsg="تعذر الاتصال. هذا آخر ما تم حفظه.";render()})}
+ fetch(u,{cache:"no-store",redirect:"follow"}).then(function(r){return r.text().then(function(t){return{st:r.status,t:t}})}).then(function(o){vkBusy=false;var j=null;try{j=JSON.parse(String(o.t).replace(/^[\uFEFF\s]+/,"").replace(/^\)\]\}'\s*/,""))}catch(e){}
+  if(j&&(j.ok===true||j.ok==="true"||j.ok===1)){db.vc={t:Date.now(),rows:(j.mine||[]).map(function(x){return{d:x.d,n:x.name||x.n,t:x.t}})};vkMsg="";save();render()}
+  else if(j){var er=j.err||j.error||j.message||"";vkMsg=er=="locked"?"مقفل مؤقتًا بعد محاولات خاطئة. جرّب بعد ربع ساعة.":"رمز الربط غير مقبول. اضغط «تغيير الرمز» وأدخله من جديد.\n(رد البرنامج: "+(er?String(er).slice(0,40):"ok="+String(j.ok))+" · "+o.st+")";render()}
+  else{vkMsg="رد غير مفهوم من البرنامج (رمز "+o.st+"): "+String(o.t).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,60)+"\nهذا آخر ما تم حفظه.";render()}
+ }).catch(function(e){vkBusy=false;vkMsg="تعذر الاتصال ("+String(e&&e.message||e).slice(0,40)+"). هذا آخر ما تم حفظه.";render()})}
 function visView(v){fixCm(db);var h='<div class="top"><div><h1>'+WINGS[1]+'</h1><div class="sub">'+SUBS[1][0]+'</div></div>'+(db.vk?'<button class="btn" id="vkr">تحديث</button>':'')+'</div>'+chips();
  if(!db.vk){h+='<div class="lkc"><b>ربط جدولك من برنامج الزيارات</b><p>الصق «رمز الربط» الذي تحصل عليه، ثم اضغط حفظ. الرمز يُحفظ مشفرًا داخل المنصة فقط.</p><textarea id="vkt" rows="3" style="width:100%;border:1.5px solid var(--gold);border-radius:12px;padding:10px;font-family:inherit;font-size:14px;direction:ltr" placeholder="الصق الرمز هنا"></textarea><div class="r2" style="margin-top:10px"><button class="btn" id="vks">حفظ</button></div></div>'}
  else{var c=db.vc;h+='<div class="lkc"><b>جدولي من برنامج الزيارات</b>';
-  if(vkMsg)h+='<div class="lkn" style="font-size:15px">'+esc(vkMsg)+'</div>';
+  if(vkMsg)h+='<div class="lkn" style="font-size:15px;white-space:pre-line">'+esc(vkMsg)+'</div>';
   if(c&&c.rows&&c.rows.length){h+='<div class="vkl">';c.rows.forEach(function(r){h+='<div class="vkr"><span>'+esc(DAR[r.d]||r.d)+'</span><p>'+esc(r.n)+'</p><em>'+ar(String(r.t).split('-').join(' إلى '))+'</em></div>'});h+='</div>'}
   else if(c)h+='<p>لا توجد زيارات محجوزة باسمك في البرنامج.</p>';
   else if(!vkBusy&&!vkMsg)h+='<p>اضغط تحديث.</p>';
@@ -260,7 +261,7 @@ function clLoad(){var p=db.cl;if(!p||clBusy)return;clBusy=true;clMsg="جارٍ �
 function clCard(){var h='<div class="lkc"><b>ردود المراكز من النموذج</b>';
  if(!db.cl){return h+'<p>الصق «رمز الربط» الخاص بنموذج المراكز، ثم اضغط حفظ. الرمز يُحفظ مشفرًا داخل المنصة فقط.</p><textarea id="clt" rows="3" style="width:100%;border:1.5px solid var(--gold);border-radius:12px;padding:10px;font-family:inherit;font-size:14px;direction:ltr" placeholder="الصق الرمز هنا"></textarea><div class="r2" style="margin-top:10px"><button class="btn" id="cls">حفظ</button></div></div>'}
  h+='<div class="r2" style="margin:10px 0"><button class="btn" id="clr">تحديث</button><button class="btn l" id="clc">تغيير الرمز</button></div>';
- if(clMsg)h+='<div class="lkn" style="font-size:15px">'+esc(clMsg)+'</div>';
+ if(clMsg)h+='<div class="lkn" style="font-size:15px;white-space:pre-line">'+esc(clMsg)+'</div>';
  var c=db.cr;
  if(c&&c.rows&&c.rows.length){c.rows.forEach(function(r){h+='<div class="vkr" style="display:block;padding:10px 0;border-top:1px solid #e6dcc0"><b style="font-size:17px">'+esc(r.c)+'</b>'+((r.m||r.mg)?'<p style="margin:4px 0">'+(r.m?'المقرر: '+esc(r.m):'')+(r.m&&r.mg?' · ':'')+(r.mg?'المدير: '+esc(r.mg):'')+'</p>':'')+'<p style="margin:4px 0;font-size:14px">'+clTime(r.t)+'</p><p style="margin:4px 0;font-size:15px">'+(r.g.length?'الأهداف:'+clLinks(r.g,"صورة"):'')+(r.g.length&&r.a.length?' · ':'')+(r.a.length?'الأنشطة:'+clLinks(r.a,"صورة"):'')+'</p></div>'})}
  else if(c)h+='<p>لا توجد ردود بعد.</p>';
@@ -381,4 +382,4 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   derive(a,ub(st.salt)).then(function(k0){return dec(k0,st)}).catch(function(){er("كلمة السر الحالية غير صحيحة");btn.disabled=false;throw 0}).then(function(){
    return chain}).then(function(){var ns=crypto.getRandomValues(new Uint8Array(16)),snap=JSON.parse(JSON.stringify(db));
    return derive(b,ns).then(function(k2){return enc(k2,snap).then(function(o){return dec(k2,o).then(function(d){if(JSON.stringify(d)!==JSON.stringify(snap))throw 1;o.salt=b64(ns);localStorage.setItem(KEY,JSON.stringify(o));ck=k2;salt=ns})})})}).then(function(){er("تم تغيير كلمة السر. بياناتك محفوظة.",1);setTimeout(function(){m.remove();lockNow()},1500)}).catch(function(x){if(x!==0){er("لم يتم التغيير، بياناتك كما هي. حاول مرة أخرى.");btn.disabled=false}})}});
-</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٢٢ · v22</div></body></html>
+</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٢٣ · v23</div></body></html>
