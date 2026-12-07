@@ -200,7 +200,7 @@ var vkTried=false,vkBusy=false,vkMsg="";
 var DAR={Sat:"السبت",Sun:"الأحد",Mon:"الاثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس"};
 function vkClean(s){return String(s).replace(/[\u201C\u201D\u201E\u201F\u00AB\u00BB\u2033]/g,'"').replace(/[\u2018\u2019\u201A\u201B\u2032]/g,"'").replace(/[\s\u00A0\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"")}
 function vkParse(s){var c=vkClean(s);var m=c.match(/(AKfy[A-Za-z0-9_-]{20,})\.([a-z0-9]{10})(?![A-Za-z0-9])/);return m?{id:m[1],k:m[2]}:null}
-function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ١٧ · v17"}
+function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ١٨ · v18"}
 function isVk(d){return d&&typeof d.vk=="string"&&!d.east&&!d.west&&!d.comp&&!d.wk}
 function mergeVk(d){var p=vkParse(d.vk);if(!p){alert(vkErr(d.vk));return}db.vk=p;db.vc=null;vkTried=false;return save().then(render)}
 function vkLoad(){var p=db.vk;if(!p||vkBusy)return;vkBusy=true;vkMsg="جارٍ التحديث...";var u="https://script.google.com/macros/s/"+p.id+"/exec?a=mine&k="+encodeURIComponent(p.k);
@@ -254,7 +254,7 @@ function clTime(t){var d=new Date(t);if(isNaN(d.getTime()))return String(t||"");
 function clLinks(l,n){var o="";(l||[]).forEach(function(u,i){u=clSafe(u);if(u)o+=' <a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:#8a6f2a;font-weight:800">'+n+" "+ar(i+1)+'</a>'});return o}
 function clLoad(){var p=db.cl;if(!p||clBusy)return;clBusy=true;clMsg="جارٍ التحديث...";render();var u="https://script.google.com/macros/s/"+p.id+"/exec?a=centers&k="+encodeURIComponent(p.k);
  fetch(u).then(function(r){return r.json()}).then(function(j){clBusy=false;
-  if(j&&j.ok){db.cr={t:Date.now(),rows:(j.rows||[]).map(function(x){return{t:String(x.t||""),c:String(x.c||""),m:String(x.m||""),g:(x.g||[]).filter(clSafe),a:(x.a||[]).filter(clSafe)}})};clMsg="";save();render()}
+  if(j&&j.ok){db.cr={t:Date.now(),rows:(j.rows||[]).map(function(x){return{t:String(x.t||""),c:String(x.c||""),m:String(x.m||""),mg:String(x.mg||""),g:(x.g||[]).filter(clSafe),a:(x.a||[]).filter(clSafe)}})};clMsg="";save();render()}
   else{clMsg=j&&j.err=="locked"?"مقفل مؤقتًا بعد محاولات خاطئة. جرّب بعد ربع ساعة.":"رمز الربط غير مقبول. اضغط «تغيير الرمز» وأدخله من جديد.";render()}
  }).catch(function(){clBusy=false;clMsg="تعذر الاتصال. هذا آخر ما تم حفظه.";render()})}
 function clCard(){var h='<div class="lkc"><b>ردود المراكز من النموذج</b>';
@@ -262,7 +262,7 @@ function clCard(){var h='<div class="lkc"><b>ردود المراكز من الن
  h+='<div class="r2" style="margin:10px 0"><button class="btn" id="clr">تحديث</button><button class="btn l" id="clc">تغيير الرمز</button></div>';
  if(clMsg)h+='<div class="lkn" style="font-size:15px">'+esc(clMsg)+'</div>';
  var c=db.cr;
- if(c&&c.rows&&c.rows.length){c.rows.forEach(function(r){h+='<div class="vkr" style="display:block;padding:10px 0;border-top:1px solid #e6dcc0"><b style="font-size:17px">'+esc(r.c)+'</b>'+(r.m?'<p style="margin:4px 0">المقرر: '+esc(r.m)+'</p>':'')+'<p style="margin:4px 0;font-size:14px">'+clTime(r.t)+'</p><p style="margin:4px 0;font-size:15px">'+(r.g.length?'الأهداف:'+clLinks(r.g,"صورة"):'')+(r.g.length&&r.a.length?' · ':'')+(r.a.length?'الأنشطة:'+clLinks(r.a,"صورة"):'')+'</p></div>'})}
+ if(c&&c.rows&&c.rows.length){c.rows.forEach(function(r){h+='<div class="vkr" style="display:block;padding:10px 0;border-top:1px solid #e6dcc0"><b style="font-size:17px">'+esc(r.c)+'</b>'+((r.m||r.mg)?'<p style="margin:4px 0">'+(r.m?'المقرر: '+esc(r.m):'')+(r.m&&r.mg?' · ':'')+(r.mg?'المدير: '+esc(r.mg):'')+'</p>':'')+'<p style="margin:4px 0;font-size:14px">'+clTime(r.t)+'</p><p style="margin:4px 0;font-size:15px">'+(r.g.length?'الأهداف:'+clLinks(r.g,"صورة"):'')+(r.g.length&&r.a.length?' · ':'')+(r.a.length?'الأنشطة:'+clLinks(r.a,"صورة"):'')+'</p></div>'})}
  else if(c)h+='<p>لا توجد ردود بعد.</p>';
  else if(!clBusy&&!clMsg)h+='<p>اضغط تحديث.</p>';
  if(c){var d=new Date(c.t);h+='<div class="lkn">آخر تحديث: '+ar(d.getHours())+':'+ar(("0"+d.getMinutes()).slice(-2))+' · '+ar(d.getDate()+"/"+(d.getMonth()+1))+' · الصور تُفتح من حسابك على جوجل</div>'}
@@ -271,7 +271,7 @@ function clBind(v){var sv=document.getElementById("cls");if(sv)sv.onclick=functi
  var r=document.getElementById("clr");if(r)r.onclick=clLoad;
  var cc=document.getElementById("clc");if(cc)cc.onclick=function(){if(confirm("حذف رمز الربط وردود المراكز المحفوظة من المنصة؟")){db.cl=null;db.cr=null;save().then(render)}};
  if(db.cl&&!clTried){clTried=true;clLoad()}}
-function clMatch(r){var k=clNorm(r.t),x=db.cr&&db.cr.rows?db.cr.rows.filter(function(q){return clNorm(q.c)==k}):[];if(!x.length)return'';var q=x[x.length-1];return'<p style="color:#8a6f2a;font-weight:800">وصل رد المركز'+(q.m?' · المقرر: '+esc(q.m):'')+'</p><p style="font-size:14px">'+(q.g.length?'الأهداف:'+clLinks(q.g,'صورة'):'')+(q.g.length&&q.a.length?' · ':'')+(q.a.length?'الأنشطة:'+clLinks(q.a,'صورة'):'')+'</p>'}
+function clMatch(r){var k=clNorm(r.t),x=db.cr&&db.cr.rows?db.cr.rows.filter(function(q){return clNorm(q.c)==k}):[];if(!x.length)return'';var q=x[x.length-1];return'<p style="color:#8a6f2a;font-weight:800">وصل رد المركز'+(q.m?' · المقرر: '+esc(q.m):'')+(q.mg?' · المدير: '+esc(q.mg):'')+'</p><p style="font-size:14px">'+(q.g.length?'الأهداف:'+clLinks(q.g,'صورة'):'')+(q.g.length&&q.a.length?' · ':'')+(q.a.length?'الأنشطة:'+clLinks(q.a,'صورة'):'')+'</p>'}
 function cmView(v){fixCm(db);
  var h='<div class="top"><div><h1>لجنة الرياضيات في المنطقة</h1><div class="sub">اللجان المدرسية</div></div></div>'+chips()+clCard();
  CM.forEach(function(p){var L=db.cm[p[0]];h+='<div class="cmb"><div class="cmh"><b>'+p[1]+'</b><span>'+ar(L.length)+'</span><button class="btn" data-a="'+p[0]+'">+ إضافة</button></div>';
@@ -341,7 +341,7 @@ document.getElementById("imp").onchange=function(e){var f=e.target.files[0];e.ta
 function cleanText(t){t=String(t).replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").replace(/\u00A0/g," ");
  t=t.replace(/^\s*\[[^\]\n]{3,40}\]\s[^\n:]{0,40}:\s?/gm,"").replace(/^\s*\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4},?\s+\d{1,2}:\d{2}(\s?[AaPp][Mm])?\s*[-\u2013]\s[^\n:]{0,40}:\s?/gm,"");
  t=t.replace(/[\r\n\u2028\u2029]+/g,"");var i=t.indexOf("{"),j=t.lastIndexOf("}");return i<0||j<i?"":t.slice(i,j+1)}
-var VER="v17";
+var VER="v18";
 function bad(raw,c,why){BADF=true;var r=String(raw);alert("ملف غير صالح ("+why+")\nالنص الأصلي: "+r.length+" حرفًا\nبعد التنظيف: "+c.length+" حرفًا\nأول ١٠: "+c.slice(0,10)+"\nآخر ١٠: "+c.slice(-10)+"\nالإصدار: "+VER)}
 function handleText(t){var d,c=cleanText(t);try{d=JSON.parse(c)}catch(x){bad(t,c,"JSON");return}
  if(isCmc(d)){if(!db||impMode=="setup"){alert("افتح المنصة أولًا");return}mergeCmc(d)}
@@ -368,4 +368,4 @@ function useImported(d,k,sl){
   salt=sl||crypto.getRandomValues(new Uint8Array(16));var p=k?Promise.resolve(k):derive(pw,salt);p.then(function(kk){ck=kk;db=d;return save()}).then(function(){document.getElementById("lk").className="lock";render()});return}
  if(confirm("استبدال بيانات المعلمين بالنسخة؟ المسابقات واللجان لا تتأثر.")){["west","east"].forEach(function(a){if(!d[a].length)d[a]=db[a]});if(!d.comp.length)d.comp=db.comp||[];d.vk=d.vk||db.vk;d.vc=d.vc||db.vc;fixEx(db);if(!d.ex||!d.ex.items.length)d.ex=db.ex;fixCm(d);var e=db.cm||{};["centers","rap","act"].forEach(function(k){if(!d.cm[k].length)d.cm[k]=e[k]||[]});if(!Object.keys(d.hm).length)d.hm=db.hm||{};db=d;save().then(render)}}
 lockUI();
-</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ١٧ · v17</div></body></html>
+</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ١٨ · v18</div></body></html>
