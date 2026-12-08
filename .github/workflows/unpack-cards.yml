@@ -1,0 +1,24 @@
+name: unpack-cards
+on:
+  push:
+    paths:
+      - '.github/workflows/unpack-cards.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack
+        run: |
+          [ -f _up/U8z5txEwlWyPW6KYnOp02 ] && mv _up/U8z5txEwlWyPW6KYnOp02 _up/p02
+          mkdir -p cards
+          cat _up/p* | base64 -d | tar xJ -C cards
+          ls cards | wc -l
+          git rm -rq _up
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add cards
+          git commit -m "Add grade cards"
+          git push
