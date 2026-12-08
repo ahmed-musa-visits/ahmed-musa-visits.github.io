@@ -105,8 +105,8 @@ h1{font-size:30px;font-weight:800}.sub{font-size:13px;color:#8a6f2a;font-weight:
 <div class="lock" id="lk"><div class="lb"></div></div><input type="file" id="imp" accept="*/*" style="display:none">
 <script>
 var ICON='<svg viewBox="0 0 48 48" width="48" height="48"><rect x="13" y="4" width="22" height="40" rx="5" fill="#0b1f4d" stroke="#f4d77a" stroke-width="2.5"/><rect x="17" y="10" width="14" height="26" rx="1.5" fill="none" stroke="#f4d77a" stroke-width="1.2" opacity=".6"/><rect x="19" y="13" width="10" height="8" rx="1.5" fill="#f4d77a" class="cd"/><path d="M19 26h10M19 30h6" stroke="#f4d77a" stroke-width="1.8" stroke-linecap="round" class="ln"/><circle cx="24" cy="40" r="1.2" fill="#f4d77a"/><path d="M38 14a8 8 0 0 1 0 10M41 11a12 12 0 0 1 0 16" fill="none" stroke="#f4d77a" stroke-width="1.8" stroke-linecap="round" class="wv"/></svg>';var WINGS=["المعلومات والبيانات","جدول الزيارات والمتابعة","الإشراف التربوي","المسابقات","لجنة الرياضيات في المنطقة","التقويم والاختبارات","التعلم الرقمي"];
-var SUBS=[["بيانات المعلمين","الاختبارات والتقويم","نماذج وكشوف"],["جدول الأسبوع","الزيارات الصفية","المتابعة بعد الزيارة"],["النشرات التربوية","الخطط العلاجية والإثرائية","أوراق العمل وأدلة المعلم","تبادل الخبرات"],["مسابقات الطلبة","مسابقات المعلمين"],["اللجان المدرسية"],["الامتحانات العامة","امتحانات شهرية","أسئلة مسابقات"],["بطاقات تعزيز التعلم عن بعد","أدوات ومنصات رقمية","موارد للمعلمين"]];
-var BUILT={"1-0":1,"1-1":1,"0-0":1,"3-0":1,"3-1":1,"4-0":1,"5-0":1,"5-1":1,"5-2":1};var sb=[0,0,0,0,0,0,0];
+var SUBS=[["بيانات المعلمين","الاختبارات والتقويم","نماذج وكشوف"],["جدول الأسبوع","الزيارات الصفية","المتابعة بعد الزيارة"],["النشرات التربوية","الخطط العلاجية والإثرائية","أوراق العمل وأدلة المعلم","تبادل الخبرات"],["مسابقات الطلبة","مسابقات المعلمين","مسابقة الدائرة للصف السادس"],["اللجان المدرسية"],["الامتحانات العامة","امتحانات شهرية","أسئلة مسابقات"],["بطاقات تعزيز التعلم عن بعد","أدوات ومنصات رقمية","موارد للمعلمين"]];
+var BUILT={"1-0":1,"1-1":1,"0-0":1,"3-0":1,"3-1":1,"3-2":1,"4-0":1,"5-0":1,"5-1":1,"5-2":1};var sb=[0,0,0,0,0,0,0];
 function chips(){return '<div class="chips">'+SUBS[cur].map(function(n,i){var b=BUILT[cur+"-"+i];return '<button class="chip'+(sb[cur]==i?' on':'')+'" data-s="'+i+'">'+(b?'':'<small>قريبًا</small>')+n+'</button>'}).join("")+'</div>'}
 function bindChips(v){[].forEach.call(v.querySelectorAll("[data-s]"),function(b){b.onclick=function(){sb[cur]=+b.dataset.s;render()}})}
 var AR="٠١٢٣٤٥٦٧٨٩";function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d]})}
@@ -151,6 +151,7 @@ function nav(){document.getElementById("navs").innerHTML='<button class="nav hom
 function schools(l){var m={};l.forEach(function(r){m[r.s]=1});return Object.keys(m).sort(function(a,b){return a.localeCompare(b,"ar")})}
 function render(){if(!db)return;nav();if(cur!=1)vkTried=false;var v=document.getElementById("view");
  if(cur==-1){homeView(v);return}
+ if(cur==3&&sb[3]==2){sixView(v);return}
  if(cur==3){compView(v);return}
  if(cur==4&&sb[4]==0){cmView(v);return}
  if(cur==5){exView(v);return}
@@ -201,7 +202,7 @@ var vkTried=false,vkBusy=false,vkMsg="";
 var DAR={Sat:"السبت",Sun:"الأحد",Mon:"الاثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس"};
 function vkClean(s){return String(s).replace(/[\u201C\u201D\u201E\u201F\u00AB\u00BB\u2033]/g,'"').replace(/[\u2018\u2019\u201A\u201B\u2032]/g,"'").replace(/[\s\u00A0\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"")}
 function vkParse(s){var c=vkClean(s);var m=c.match(/(AKfy[A-Za-z0-9_-]{20,})\.([a-z0-9]{10})(?![A-Za-z0-9])/);return m?{id:m[1],k:m[2]}:null}
-function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ٢٤ · v24"}
+function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ٢٥ · v25"}
 function isVk(d){return d&&typeof d.vk=="string"&&!d.east&&!d.west&&!d.comp&&!d.wk}
 function mergeVk(d){var p=vkParse(d.vk);if(!p){alert(vkErr(d.vk));return}db.vk=p;db.vc=null;vkTried=false;return save().then(render)}
 function vkLoad(){var p=db.vk;if(!p||vkBusy)return;vkBusy=true;vkMsg="جارٍ التحديث...";var u="https://script.google.com/macros/s/"+p.id+"/exec?a=mine&k="+encodeURIComponent(p.k);
@@ -235,6 +236,9 @@ function visView(v){fixCm(db);var h='<div class="top"><div><h1>'+WINGS[1]+'</h1>
  if(db.vk&&!vkTried){vkTried=true;vkLoad()}}
 var cOpen=null;
 function cg(c){return c.g||(c.id=="c-dec"?"t":"s")}
+function sixView(v){var h='<div class="top"><div><h1>المسابقات</h1><div class="sub">'+SUBS[3][2]+'</div></div></div>'+chips();
+ h+='<div class="lkc"><b>مسابقة الدائرة للصف السادس</b><p>القسم جاهز. سنضيف محتواه حسب تفاصيلك.</p><div class="lkn">لم تُضف أي بيانات بعد.</div></div>';
+ v.innerHTML=h;bindChips(v)}
 function compView(v){var all=db.comp||[],g=sb[3]==1?"t":"s",C=all.filter(function(c){return cg(c)==g});
  var h='<div class="top"><div><h1>المسابقات</h1><div class="sub">'+SUBS[3][sb[3]]+'</div></div><button class="btn" id="cadd">+ مسابقة</button></div>'+chips();
  if(!all.length){h+='<div class="empty">لا توجد مسابقات بعد. اضغط «استرجاع نسخة» واختر ملف المسابقات.</div><div class="foot"><button class="btn l" id="im">استرجاع نسخة</button></div>'}
@@ -390,4 +394,4 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   derive(a,ub(st.salt)).then(function(k0){return dec(k0,st)}).catch(function(){er("كلمة السر الحالية غير صحيحة");btn.disabled=false;throw 0}).then(function(){
    return chain}).then(function(){var ns=crypto.getRandomValues(new Uint8Array(16)),snap=JSON.parse(JSON.stringify(db));
    return derive(b,ns).then(function(k2){return enc(k2,snap).then(function(o){return dec(k2,o).then(function(d){if(JSON.stringify(d)!==JSON.stringify(snap))throw 1;o.salt=b64(ns);localStorage.setItem(KEY,JSON.stringify(o));ck=k2;salt=ns})})})}).then(function(){er("تم تغيير كلمة السر. بياناتك محفوظة.",1);setTimeout(function(){m.remove();lockNow()},1500)}).catch(function(x){if(x!==0){er("لم يتم التغيير، بياناتك كما هي. حاول مرة أخرى.");btn.disabled=false}})}});
-</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٢٤ · v24</div></body></html>
+</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٢٥ · v25</div></body></html>
