@@ -214,7 +214,7 @@ var vkTried=false,vkBusy=false,vkMsg="";
 var DAR={Sat:"السبت",Sun:"الأحد",Mon:"الاثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس"};
 function vkClean(s){return String(s).replace(/[\u201C\u201D\u201E\u201F\u00AB\u00BB\u2033]/g,'"').replace(/[\u2018\u2019\u201A\u201B\u2032]/g,"'").replace(/[\s\u00A0\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"")}
 function vkParse(s){var c=vkClean(s);var m=c.match(/(AKfy[A-Za-z0-9_-]{20,})\.([a-z0-9]{10})(?![A-Za-z0-9])/);return m?{id:m[1],k:m[2]}:null}
-function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ٣١ · v31"}
+function vkErr(s){var c=vkClean(s),n=c.length;return "رمز الربط غير صحيح.\nوصل: "+n+" حرفًا (المتوقع نحو ٩٤ للنص الكامل).\nالبداية: "+(n?c.slice(0,5):"-")+"  النهاية: "+(n>10?c.slice(-5):"-")+"\nإصدار ٣٢ · v32"}
 function isVk(d){return d&&typeof d.vk=="string"&&!d.east&&!d.west&&!d.comp&&!d.wk}
 function mergeVk(d){var p=vkParse(d.vk);if(!p){alert(vkErr(d.vk));return}db.vk=p;db.vc=null;vkTried=false;return save().then(render)}
 function vkLoad(){var p=db.vk;if(!p||vkBusy)return;vkBusy=true;vkMsg="جارٍ التحديث...";var u="https://script.google.com/macros/s/"+p.id+"/exec?a=mine&k="+encodeURIComponent(p.k);
@@ -439,4 +439,4 @@ function cardsView(v){var h='<div class="top"><div><h1>'+WINGS[6]+'</h1><div cla
  if(CDS){draw();return}
  fetch("/cards/cards.json?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){CDS=j;if(cur==6&&sb[6]==0)draw()}).catch(function(){var b=document.getElementById("cdl");if(b)b.innerHTML='<div class="em">تعذّر تحميل البطاقات. تحقق من الاتصال وأعد المحاولة.</div>'})}
 (function(){var lb=document.querySelector("#lk .lb");if(!lb)return;function add(){if(lb.querySelector("#eye"))return;var p=lb.querySelector("#p1");if(!p)return;var b=document.createElement("button");b.type="button";b.id="eye";b.className="btn l";b.textContent="إظهار كلمة السر";b.onclick=function(){var ps=lb.querySelectorAll("#p1,#p2");var show=p.type=="password";ps.forEach(function(x){x.type=show?"text":"password"});b.textContent=show?"إخفاء كلمة السر":"إظهار كلمة السر"};var e=lb.querySelector("#er");e.parentNode.insertBefore(b,e)}new MutationObserver(add).observe(lb,{childList:true});add()})();
-</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٣١ · v31</div></body></html>
+</script><div id="ver" style="position:fixed;bottom:5px;left:8px;font-size:11px;color:#c9a24a;opacity:.8;z-index:99;font-family:sans-serif">إصدار ٣٢ · v32</div></body></html>
