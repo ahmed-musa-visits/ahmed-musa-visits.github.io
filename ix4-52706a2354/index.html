@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f2447"><title>قابلية القسمة على ٢ · درس تفاعلي</title>
+<style>
+:root{--navy:#0f2447;--navy2:#0a1a38;--gold:#c9a24a;--gl:#f3d98b;--iv:#fbf7ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:var(--iv);color:var(--navy);line-height:1.7;font-size:17px}
+header{background:linear-gradient(var(--navy),var(--navy2));color:var(--gl);padding:16px 14px 12px;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+header .m{font-size:12px;color:var(--gold);font-weight:700}header h1{font-size:22px;line-height:1.4}
+.pb{height:8px;border-radius:6px;background:rgba(243,217,139,.25);margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.pt{font-size:12px;margin-top:4px;color:var(--gl)}
+main{max-width:720px;margin:0 auto;padding:14px 12px 60px}
+.intro{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600}
+.sec{margin-top:18px;border:1.5px solid var(--gold);border-radius:16px;background:#fff;overflow:hidden}
+.sh{background:var(--navy);color:var(--gl);padding:10px 14px;font-weight:800;font-size:18px;display:flex;gap:8px;align-items:center}.sh small{font-weight:600;color:var(--gold);font-size:13px;margin-right:auto}
+.q{padding:14px;border-top:1px solid #f0e6c4}.q:first-of-type{border-top:0}
+.qt{font-weight:700;margin-bottom:10px}.qn{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gl);text-align:center;font-size:14px;line-height:26px;margin-left:6px}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.o,.tf button{border:1.5px solid var(--gold);background:#fff;color:var(--navy);border-radius:12px;min-height:48px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;text-align:right}
+.o b{color:#8a6f2a;margin-left:6px}
+.o:active,.tf button:active{background:#f6ecd0}
+.o.ok,.tf button.ok{background:var(--gold);color:var(--navy);border-color:var(--navy)}
+.o.no,.tf button.no{background:var(--navy);color:var(--gl);border-color:var(--navy);opacity:.9}
+.tf{display:flex;gap:10px}.tf button{flex:1;text-align:center}
+.fi{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fi input{width:110px;height:48px;border:1.5px solid var(--gold);border-radius:12px;font-size:20px;text-align:center;font-family:inherit;color:var(--navy);background:#fffdf6}
+.go{height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--gold);background:var(--navy);color:var(--gl);font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.go.l{background:#fff;color:var(--navy)}
+.fb{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600;display:none}
+.fb.ok{display:block;background:#fbf4d9;border:1.5px solid var(--gold)}.fb.no{display:block;background:#e7ebf3;border:1.5px solid var(--navy)}
+.fb b{display:block;margin-bottom:2px}
+.fig{margin:6px auto 12px;display:block;max-width:260px;width:80%}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--gold);border-radius:12px;padding:10px;font-family:inherit;font-size:17px;color:var(--navy);background:#fffdf6}
+.res{margin-top:22px;background:linear-gradient(120deg,var(--navy),#2a4f94);color:var(--gl);border-radius:16px;padding:18px;text-align:center;display:none}.res b{display:block;font-size:30px;color:#fff;margin:4px 0}
+.priv{margin-top:18px;font-size:13px;color:#8a6f2a;text-align:center;font-weight:600}
+.o.sel{background:#f6ecd0;border-color:var(--navy)}.lt{display:inline-block;direction:ltr;unicode-bidi:isolate}
+</style></head><body>
+<header><div class="m">الصف الرابع · الفصل الدراسي الثاني · الأسبوع الأول</div><h1>قابلية القسمة على ٢</h1><div class="pb"><i id="pbi"></i></div><div class="pt" id="pt"></div></header>
+<main>
+<div class="intro">أجب عن كل سؤال، وسيظهر لك الحكم فورًا مع التفسير. الإجابة الصحيحة تلوّن باللون الذهبي. لا يُحفظ شيء من إجاباتك، ولا يُرسل أي اسم أو نتيجة إلى أحد.</div>
+<div id="app"></div>
+<div class="res" id="res"></div>
+<div class="priv">تعمل هذه الصفحة دون إنترنت بعد فتحها مرة واحدة. لا تجمع أي بيانات عن الطالب.</div>
+</main>
+<script>
+var D="٠١٢٣٤٥٦٧٨٩";function ar(n){return String(n).replace(/\d/g,function(d){return D[d]})}
+function norm(s){return String(s).replace(/[٠-٩]/g,function(d){return D.indexOf(d)}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/٫/g,".").replace(/[°\s]/g,"").replace(/،/g,",")}
+var PRED={ev:function(n){return n>0&&n%2==0},od:function(n){return n%2==1},m6:function(n){return n>0&&n%6==0},m5:function(n){return n>0&&n%5==0},m3:function(n){return n>0&&n%3==0},nm3:function(n){return n>0&&n%3!=0},m3odd:function(n){return n>0&&n%3==0&&n%2==1},m2no3:function(n){return n>0&&n%2==0&&n%3!=0},m3x3d:function(n){return n>=100&&n<=999&&n%3==0},nm3x3d:function(n){return n>=100&&n<=999&&n%3!=0},m7d:function(n){return n>=10&&n%7==0&&n%10==(Math.floor(n/10)%10)+1}};
+var S=[{"t": "المتطلب الأساسي", "s": "أكمل بالرقم المناسب", "q": [{"k": "fi", "q": "أكمل النمط: ٢ ، ٤ ، ٦ ، ٨ ، ١٠ ، ........", "a": [12], "e": "النمط يزيد ٢ في كل مرة، فالعدد التالي ١٢.", "h": "أضف ٢ إلى ١٠."}, {"k": "fi", "q": "١٤ ÷ ٢ = ........ (خارج القسمة)", "a": [7], "e": "٢ × ٧ = ١٤، فخارج القسمة ٧.", "h": "٢ × ٧ = ؟"}, {"k": "fi", "q": "باقي قسمة ١٤ على ٢ = ........", "a": [0], "e": "١٤ تنقسم على ٢ تمامًا، فالباقي ٠.", "h": "ماذا يبقى بعد توزيع ١٤ على ٢؟"}, {"k": "fi", "q": "٧ ÷ ٢ = ........ (خارج القسمة)", "a": [3], "e": "٢ × ٣ = ٦ والباقي ١، فخارج القسمة ٣.", "h": "٢ × ٣ = ٦"}, {"k": "fi", "q": "باقي قسمة ٧ على ٢ = ........", "a": [1], "e": "٧ − ٦ = ١، فالباقي ١.", "h": "٧ − ٦ = ؟"}]}, {"t": "تدريب ١", "s": "أكمل واختر الإجابة الصحيحة", "q": [{"k": "fi", "q": "اكتب رقمًا يمكن أن يكون آحادًا لعدد يقبل القسمة على ٢.", "a": [0, 2, 4, 6, 8], "e": "آحاد العدد الذي يقبل القسمة على ٢ هو ٠ أو ٢ أو ٤ أو ٦ أو ٨.", "h": "فكّر في آحاد الأعداد الزوجية."}, {"k": "mc", "q": "العدد الزوجي ........", "o": ["له مكونان متساويان", "باقي قسمته على ٢ = ٠", "جميع ما سبق"], "a": 2, "e": "العدد الزوجي له مكونان متساويان وباقي قسمته على ٢ يساوي ٠، فالإجابة جميع ما سبق."}, {"k": "mc", "q": "العدد الذي يقبل القسمة على ٢ مما يلي هو ........", "o": [81, 18, 2003], "a": 1, "e": "١٨ ÷ ٢ = ٩ دون باقٍ. أما ٨١ و٢٠٠٣ فآحادهما ١ و٣ (فرديان)."}, {"k": "mc", "q": "باقي قسمة العدد ١١٤ على ٢ = ........", "o": [0, 1, 2], "a": 0, "e": "١١٤ عدد زوجي (آحاده ٤)، فباقي قسمته على ٢ يساوي ٠."}]}, {"t": "تدريب ٢", "s": "اكتب رقمًا ثم احكم: صح أم خطأ؟", "q": [{"k": "fi", "q": "اكتب رقمًا يمكن أن يكون آحادًا لعدد لا يقبل القسمة على ٢.", "a": [1, 3, 5, 7, 9], "e": "آحاد العدد الفردي هو ١ أو ٣ أو ٥ أو ٧ أو ٩.", "h": "فكّر في آحاد الأعداد الفردية."}, {"k": "tf", "q": "العدد الفردي له مكونان متساويان.", "a": false, "e": "العدد الفردي لا يمكن تقسيمه إلى مكونين متساويين، فيبقى واحد."}, {"k": "tf", "q": "العدد ٥٨ لا يقبل القسمة على ٢.", "a": false, "e": "آحاد ٥٨ هو ٨ (زوجي)، فهو يقبل القسمة على ٢."}, {"k": "tf", "q": "العدد ٢٠١ عدد فردي.", "a": true, "e": "آحاد ٢٠١ هو ١، فهو عدد فردي."}, {"k": "tf", "q": "باقي قسمة ٢٥ على ٢ = ٥.", "a": false, "e": "٢٥ ÷ ٢ = ١٢ والباقي ١، وليس ٥."}]}, {"t": "التقويم الختامي", "s": "اختر الإجابة الصحيحة وأكمل", "q": [{"k": "mc", "q": "العدد الزوجي مما يلي هو ........", "o": [2025, 2016, 241], "a": 1, "e": "آحاد ٢٠١٦ هو ٦ (زوجي)، أما ٢٠٢٥ و٢٤١ فآحادهما ٥ و١."}, {"k": "mc", "q": "العدد الذي لا يقبل القسمة على ٢ مما يلي هو ........", "o": [54, 78, 245], "a": 2, "e": "آحاد ٢٤٥ هو ٥ (فردي)، فلا يقبل القسمة على ٢."}, {"k": "mc", "q": "ما الرقم المناسب في المربع ليصبح العدد <span class=\"lt\">٧٥▢</span> يقبل القسمة على ٢؟", "o": [0, 1, 9], "a": 0, "e": "يجب أن يكون الآحاد زوجيًّا: ٧٥٠ يقبل القسمة على ٢، أما ٧٥١ و٧٥٩ فلا."}, {"k": "mc", "q": "ما الرقم المناسب في المربع ليصبح العدد <span class=\"lt\">٨٤▢</span> لا يقبل القسمة على ٢؟", "o": [0, 1, 2], "a": 1, "e": "يجب أن يكون الآحاد فرديًّا: ٨٤١ لا يقبل القسمة على ٢."}]}, {"t": "النشاط البيتي", "s": "اكتب عددًا", "q": [{"k": "fi", "q": "اكتب عددًا يقبل القسمة على ٢.", "p": "ev", "ex": "٣٤", "a": [0], "e": "العدد الذي يقبل القسمة على ٢ هو عدد زوجي، آحاده ٠ أو ٢ أو ٤ أو ٦ أو ٨.", "h": "انظر إلى الآحاد."}, {"k": "fi", "q": "اكتب عددًا لا يقبل القسمة على ٢.", "p": "od", "ex": "٢٧", "a": [0], "e": "العدد الفردي آحاده ١ أو ٣ أو ٥ أو ٧ أو ٩.", "h": "انظر إلى الآحاد."}]}, {"t": "نشاط تفوق", "s": "من أنا؟", "q": [{"k": "fi", "q": "أكبر عدد زوجي مكوّن من ٤ منازل مختلفة هو ........", "a": [9876], "e": "أكبر الأرقام ٩ ثم ٨ ثم ٧ ثم ٦، وآحاده ٦ زوجي، فالعدد ٩٨٧٦.", "h": "ابدأ بأكبر الأرقام ٩ ثم ٨ ثم ٧، وتأكد أن الآحاد زوجي."}]}];
+var total=0,done=0,right=0,app=document.getElementById("app");
+S.forEach(function(sec){total+=sec.q.length});
+function upd(){document.getElementById("pbi").style.width=(done/total*100)+"%";document.getElementById("pt").textContent="أنجزت "+ar(done)+" من "+ar(total)+" · الصحيح من أول محاولة: "+ar(right);
+ if(done==total){var r=document.getElementById("res");r.style.display="block";r.innerHTML="أحسنت. أنهيت الدرس<b>"+ar(right)+" من "+ar(total)+"</b>"+(right==total?"أداء كامل من أول محاولة.":"راجع الأسئلة التي ظهر فيها التفسير ثم أعد المحاولة بتحديث الصفحة.");}}
+function fb(box,ok,t,body){box.className="fb "+(ok?"ok":"no");box.innerHTML="<b>"+t+"</b>"+body}
+var n=0;
+S.forEach(function(sec){var d=document.createElement("div");d.className="sec";d.innerHTML='<div class="sh">'+sec.t+'<small>'+sec.s+'</small></div>';
+ sec.q.forEach(function(it){n++;var q=document.createElement("div");q.className="q";var first=true,fin=false;
+  q.innerHTML='<div class="qt"><span class="qn">'+ar(n)+'</span>'+it.q+'</div>'+(it.f||"");
+  var box=document.createElement("div");box.className="fb";
+  function finish(ok){if(fin)return;fin=true;done++;if(ok&&first)right++;upd()}
+  if(it.k=="mc"){var g=document.createElement("div");g.className="os";var L=["أ","ب","ج","د"];
+   it.o.forEach(function(o,i){var b=document.createElement("button");b.className="o";b.innerHTML="<b>"+L[i]+")</b>"+(typeof o=="number"?ar(o):o);
+    b.onclick=function(){if(fin&&b.classList.contains("no"))return;var ok=i==it.a;
+     if(ok){b.classList.add("ok");[].forEach.call(g.children,function(x){x.disabled=true});fb(box,true,"صحيح",it.e);finish(true)}
+     else{b.classList.add("no");b.disabled=true;first=false;fb(box,false,"ليست صحيحة. جرّب خيارًا آخر",it.e);}};g.appendChild(b)});q.appendChild(g)}
+  if(it.k=="tf"){var g=document.createElement("div");g.className="tf";[["صحيحة ✓",true],["خاطئة ✗",false]].forEach(function(p){var b=document.createElement("button");b.textContent=p[0];
+    b.onclick=function(){var ok=p[1]==it.a;if(ok){b.classList.add("ok");[].forEach.call(g.children,function(x){x.disabled=true});fb(box,true,"صحيح",it.e);finish(true)}else{b.classList.add("no");b.disabled=true;first=false;fb(box,false,"ليست صحيحة. فكّر مرة أخرى",it.e)}};g.appendChild(b)});q.appendChild(g)}
+  if(it.k=="fi"){var w=document.createElement("div");w.className="fi";var inp=document.createElement("input");inp.type="text";inp.inputMode="numeric";inp.setAttribute("aria-label","الإجابة");inp.setAttribute("dir","ltr");
+   var go=document.createElement("button");go.className="go";go.textContent="تحقق";var sh=document.createElement("button");sh.className="go l";sh.textContent="أرني الحل";sh.style.display="none";
+   function chk(){if(fin)return;var v=norm(inp.value);if(!v)return;var ok=it.p?(/^\d+$/.test(v)&&PRED[it.p](+v)):it.a.some(function(x){return parseFloat(v)==x});
+    if(ok){inp.disabled=true;go.disabled=true;sh.style.display="none";fb(box,true,"صحيح",it.e);finish(true)}else{first=false;sh.style.display="";fb(box,false,"الإجابة غير صحيحة، حاول مرة أخرى","تلميح: "+it.h)}}
+   go.onclick=chk;inp.onkeydown=function(e){if(e.key=="Enter")chk()};
+   sh.onclick=function(){inp.disabled=true;go.disabled=true;sh.style.display="none";fb(box,false,"الحل",it.e+(it.p?" مثال: "+it.ex:" الإجابة: "+it.a.map(ar).join(" أو ")+(it.u||"")));finish(false)};
+   w.appendChild(inp);w.appendChild(go);w.appendChild(sh);q.appendChild(w)}
+  if(it.k=="ms"){var g=document.createElement("div");g.className="os";var sel={};var go=document.createElement("button");go.className="go";go.style.marginTop="10px";go.textContent="تحقق";var sh=document.createElement("button");sh.className="go l";sh.style.marginTop="10px";sh.style.marginRight="8px";sh.textContent="أرني الحل";sh.style.display="none";var bs=[];
+   it.o.forEach(function(o,i){var b=document.createElement("button");b.className="o";b.setAttribute("aria-pressed","false");b.innerHTML=(typeof o=="number"?ar(o):o);bs.push(b);b.onclick=function(){if(fin)return;sel[i]=!sel[i];b.classList.toggle("sel",!!sel[i]);b.setAttribute("aria-pressed",sel[i]?"true":"false")};g.appendChild(b)});
+   function lock(){bs.forEach(function(b,i){b.disabled=true;b.classList.remove("sel");if(it.c.indexOf(i)>=0)b.classList.add("ok")});go.disabled=true;sh.style.display="none"}
+   go.onclick=function(){if(fin)return;var ch=[];bs.forEach(function(b,i){if(sel[i])ch.push(i)});if(!ch.length)return;
+    var all=it.c.every(function(i){return ch.indexOf(i)>=0});var only=ch.every(function(i){return it.c.indexOf(i)>=0||it.opt.indexOf(i)>=0});
+    if(all&&only){lock();fb(box,true,"صحيح",it.e);finish(true)}else{first=false;sh.style.display="";fb(box,false,all?"اخترت أكثر مما يلزم. راجع اختياراتك":"لم تختر كل الإجابات الصحيحة بعد","تلميح: راجع القاعدة ثم جرّب كل خيار.")}};
+   sh.onclick=function(){lock();fb(box,false,"الحل",it.e);finish(false)};
+   q.appendChild(g);var rw=document.createElement("div");rw.appendChild(go);rw.appendChild(sh);q.appendChild(rw)}
+  if(it.k=="op"){var t=document.createElement("textarea");t.setAttribute("aria-label","اكتب حلك هنا");q.appendChild(t);var go=document.createElement("button");go.className="go";go.style.marginTop="8px";go.textContent="قارن بالحل النموذجي";
+   go.onclick=function(){if(fin)return;var txt=norm(t.value);var hit=it.need.every(function(x){return txt.indexOf(String(x))>=0});
+    go.disabled=true;t.disabled=true;
+    if(hit)fb(box,true,"إجابتك تحتوي القياسين الصحيحين ٧٢° و١٠٨°","الحل النموذجي: "+it.e+"<br><small>هذا الفحص يتأكد من القياسين فقط. قارن خطواتك بالحل.</small>");
+    else fb(box,false,"قارن إجابتك بالحل النموذجي","لم أجد في كتابتك القياسين الصحيحين.<br>"+it.e);
+    finish(hit)};q.appendChild(go)}
+  q.appendChild(box);d.appendChild(q)});app.appendChild(d)});
+upd();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script></body></html>
