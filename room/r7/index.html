@@ -359,7 +359,15 @@ function tlsBindDelivery(v){
    const r=await fetch('inbox/'+locator+'.json',{cache:'no-store'});
    if(r.status===404){if(active()&&db===owner&&ck===key)state.textContent='لا توجد تقارير جاهزة بعد.';return}
    if(!r.ok)throw Error();
-   const files=await openDelivery(id,await r.json());
+   let packet=await r.json();
+   if(Number.isInteger(packet.parts)&&packet.parts>=1&&packet.parts<=10&&/^[a-f0-9]{64}$/.test(packet.sha256||'')){
+    const parts=await Promise.all(Array.from({length:packet.parts},(_,i)=>fetch('inbox/'+locator+'.'+(i+1)+'.txt',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.text()})));
+    const data=parts.map(t=>t.replace(/[\r\n]/g,'')).join('');
+    const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data)));
+    if([...sum].map(b=>b.toString(16).padStart(2,'0')).join('')!==packet.sha256)throw Error();
+    packet=Object.assign(JSON.parse(data),{to:id.code});
+   }
+   const files=await openDelivery(id,packet);
    if(!active()||db!==owner||ck!==key)return;
    const list=el.querySelector('#tls-pdfs');list.replaceChildren();
    files.forEach((bytes,i)=>{
