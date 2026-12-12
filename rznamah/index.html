@@ -49,7 +49,7 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 var RC_MONTH=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
 var RC_DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 function rcLabel(d){return (d.length===10?ar(+d.slice(8))+' ':'')+RC_MONTH[+d.slice(5,7)-1]+' '+ar(+d.slice(0,4))}
-var SHEET='https://docs.google.com/spreadsheets/d/1cIcDcrClIc7YpNQRMzWCJrQN9fjoM7rm4RN3iOhywL0/gviz/tq?tqx=out:json&headers=1&sheet='+encodeURIComponent('ردود النموذج 1');
+var SHEET='https://docs.google.com/spreadsheets/d/1xfbVJP6uz4paiAWdNUnjQvY55_W35GUxr4ffEYI9wxw/gviz/tq?tqx=out:json&headers=1&gid=0';
 var MNAME={'كانون الثاني':1,'كانون ثاني':1,'يناير':1,'شباط':2,'فبراير':2,'اذار':3,'مارس':3,'نيسان':4,'ابريل':4,'ايار':5,'مايو':5,'حزيران':6,'يونيو':6,'تموز':7,'يوليو':7,'اب':8,'اغسطس':8,'ايلول':9,'سبتمبر':9,'تشرين الاول':10,'اكتوبر':10,'تشرين الثاني':11,'نوفمبر':11,'كانون الاول':12,'ديسمبر':12};
 var WORD={1:'الأول',2:'الثاني',3:'الثالث',4:'الرابع',5:'الخامس'};
 function norm(s){return String(s).replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d))}).replace(/[أإآ]/g,'ا').replace(/ـ/g,'')}
@@ -113,7 +113,7 @@ function stamp(ts){var d=new Date(ts);return ar(d.getDate())+' '+RC_MONTH[d.getM
 function status(x){document.getElementById('rz-status').textContent=x}
 function rowsFromGviz(text){var i=text.indexOf('{'),j=text.lastIndexOf('}');var g=JSON.parse(text.slice(i,j+1));
  return g.table.rows.map(function(r){var c=r.c||[];function v(k){return c[k]?(c[k].f!=null?c[k].f:c[k].v):''}
-  return{sp:String(v(1)).trim(),mj:String(v(2)).trim(),t:String(v(3)).trim(),desc:String(v(4)).trim(),when:String(v(5)).trim(),pl:String(v(6)).trim(),tc:String(v(7)).trim()}
+  return{sp:String(v(0)).trim(),mj:String(v(1)).trim(),t:String(v(2)).trim(),desc:String(v(3)).trim(),when:String(v(4)).trim(),pl:String(v(5)).trim(),tc:String(v(6)).trim()}
  }).filter(function(r){return r.t||r.sp}).map(function(r){var p=parseWhen(r.when)||{};return Object.assign(r,p)})}
 function applyRows(rows,ts,note){ROWS=rows;
  if(cur===null){var today=new Date();var tym=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
