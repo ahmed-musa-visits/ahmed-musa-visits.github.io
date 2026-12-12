@@ -187,6 +187,7 @@ h1{font-size:30px;font-weight:800}.sub{font-size:13px;color:#8a6f2a;font-weight:
 
 
 .rcal .rc-day:not(.rc-out){padding:7px 10px 12px}
+#tls-delivery [hidden]{display:none!important}
 </style></head><body><div class="app">
 <aside class="side"><div class="head"><div class="logo"><img data-logo src="" alt=""></div><h2>المختص الرقمي</h2><button id="mbtn" aria-label="القائمة">☰</button></div><div class="orn"><i></i><b></b><i></i></div>
 <div class="navs" id="navs"></div><div class="motto">من الفاقد حتى التمكين</div></aside>
@@ -347,7 +348,9 @@ async function openDelivery(identity,packet){
 }
 function tlsBindDelivery(v){
  const el=v.querySelector('#tls-delivery');if(!el)return;
- const button=el.querySelector('button'),state=el.querySelector('[role=status]');
+ const button=el.querySelector('button'),field=el.querySelector('input'),state=el.querySelector('[role=status]');
+ let ready=false;
+ if(db.tlsDelivery)button.hidden=true;
  const active=()=>el.isConnected&&db&&ck;
  const urls=[];const release=new MutationObserver(()=>{if(!el.isConnected){urls.splice(0).forEach(u=>URL.revokeObjectURL(u));release.disconnect()}});release.observe(v,{childList:true,subtree:true});
  async function show(){
@@ -357,7 +360,7 @@ function tlsBindDelivery(v){
   const locator=[...hash].map(b=>b.toString(16).padStart(2,'0')).join('');
   try{
    const r=await fetch('inbox/'+locator+'.json',{cache:'no-store'});
-   if(r.status===404){if(active()&&db===owner&&ck===key)state.textContent='لا توجد تقارير جاهزة بعد.';return}
+   if(r.status===404){if(active()&&db===owner&&ck===key){button.hidden=false;state.textContent='لا توجد تقارير جاهزة بعد.'}return}
    if(!r.ok)throw Error();
    let packet=await r.json();
    if(Number.isInteger(packet.parts)&&packet.parts>=1&&packet.parts<=10&&/^[a-f0-9]{64}$/.test(packet.sha256||'')){
@@ -374,8 +377,10 @@ function tlsBindDelivery(v){
     const a=document.createElement('a');a.className='btn l';a.textContent='فتح التقرير '+ar(i+1);a.target='_blank';a.rel='noopener';
     a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));urls.push(a.href);list.append(a);
    });
+   if(list.children.length>=2){ready=true;button.hidden=true;field.hidden=true;field.value=''}
+   else button.hidden=false;
    state.textContent='تقاريرك جاهزة.';
-  }catch(e){if(active()&&db===owner&&ck===key)state.textContent='تعذّر فتح التقارير.'}
+  }catch(e){if(active()&&db===owner&&ck===key){button.hidden=false;state.textContent='تعذّر فتح التقارير.'}}
  }
  button.onclick=async()=>{
   if(!active())return;button.disabled=true;const owner=db,key=ck,sl=salt;
@@ -392,7 +397,7 @@ function tlsBindDelivery(v){
     });chain=task.catch(()=>{});await task;
    }
    if(!active()||db!==owner||ck!==key)return;
-   const field=el.querySelector('input');field.value=owner.tlsDelivery.code;field.hidden=false;
+   if(ready)return;field.value=owner.tlsDelivery.code;field.hidden=false;
    try{await navigator.clipboard.writeText(field.value);state.textContent='تم نسخ رمز الاستلام.'}catch(e){field.select();state.textContent='انسخ رمز الاستلام الظاهر.'}
   }catch(e){if(active())state.textContent='تعذّر حفظ رمز الاستلام.'}finally{button.disabled=false}
  };
