@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10243f">
+<title>نسخة تجريبية — اختبار بدون نت</title>
+<style>
+  :root{--navy:#10243f;--navy2:#1b3a63;--gold:#c9a227;--cream:#f7f3e8;--ink:#1c2431;--ok:#1e7d4f;--bad:#a3242b}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.7}
+  header{background:var(--navy);color:#fff;padding:14px 16px 12px;border-bottom:4px solid var(--gold)}
+  header h1{margin:0;font-size:19px}
+  header .sub{margin:4px 0 0;font-size:13px;opacity:.85}
+  .wrap{padding:14px 14px 90px;max-width:620px;margin:0 auto}
+  .card{background:#fff;border:1px solid #e3dcc9;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(16,36,63,.06)}
+  .tag{display:inline-block;background:#fff6d6;border:1px solid var(--gold);color:#6b5300;border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:10px}
+  .note{font-size:14px;color:#4a5566}
+  button{font-family:inherit;font-size:17px;border:0;border-radius:12px;padding:14px 16px;width:100%;cursor:pointer}
+  .primary{background:var(--navy);color:#fff;font-weight:600}
+  .primary:active{background:var(--navy2)}
+  .ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-weight:600}
+  input[type=tel]{width:100%;font-size:26px;letter-spacing:.35em;text-align:center;padding:14px;border:2px solid #cfc7b2;border-radius:12px;font-family:inherit;background:#fff}
+  .opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid #d9d2bf;border-radius:12px;padding:13px 15px;margin:9px 0;font-size:17px}
+  .opt.sel{border-color:var(--navy);background:#eef2f8}
+  .opt.ok{border-color:var(--ok);background:#e9f6ee}
+  .opt.bad{border-color:var(--bad);background:#fbecec}
+  .qnum{font-size:13px;color:#6b7280;margin-bottom:6px}
+  .qtext{font-size:18px;font-weight:600;margin:0 0 6px}
+  .blank{font-family:monospace;font-size:22px;letter-spacing:.18em;direction:ltr;display:inline-block;background:#f3efe2;border-radius:8px;padding:4px 10px}
+  input[type=text]{width:100%;font-size:20px;padding:13px;border:2px solid #cfc7b2;border-radius:12px;font-family:inherit;direction:ltr;text-align:left}
+  .feedback{margin-top:12px;padding:12px;border-radius:10px;font-size:15px}
+  .feedback.ok{background:#e9f6ee;border:1px solid #b9e0c8}
+  .feedback.bad{background:#fbecec;border:1px solid #e8bcbc}
+  .bar{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #e3dcc9;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .bar .inner{max-width:620px;margin:0 auto}
+  .score{font-size:52px;font-weight:700;color:var(--navy);text-align:center;margin:6px 0}
+  .hint{font-size:14px;color:#4a5566;margin-top:8px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-inline-end:6px}
+  .dot.off{background:#a3242b}
+  .steps li{margin-bottom:6px;font-size:15px}
+  .hide{display:none}
+  .rev{border-top:1px dashed #ddd6c3;padding-top:10px;margin-top:10px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>نسخة تجريبية — اختبار يعمل بدون نت</h1>
+  <p class="sub">٣ أسئلة تجريبية فقط، ليست من أسئلة اختبار «المتين كلمة»</p>
+</header>
+
+<div class="wrap">
+
+  <!-- GATE -->
+  <section id="gate">
+    <div class="card">
+      <span class="tag">تجربة على جوالك</span>
+      <p style="margin:0 0 10px"><b>هذه نسخة تدريب، ما فيها أي سؤال من الاختبار الحقيقي.</b></p>
+      <p class="note">الاختبار الحقيقي يبقى معك وحدك. هذه التجربة هدفها نتأكد إن الصفحة تفتح على جوالك بدون نت، وتفتح برمز، وتصحّح الدرجة على الجهاز.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin:0 0 10px">اكتب رمز الفتح التجريبي (٤ أرقام):</p>
+      <input id="code" type="tel" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••">
+      <p id="codeErr" class="note hide" style="color:#a3242b;margin:8px 0 0">الرمز غير صحيح.</p>
+      <div class="hint">في النسخة الكاملة الرمز يعطيه المشرف في المركز قبل البداية، حتى ما تنفتح الأسئلة قبل الوقت.</div>
+    </div>
+
+    <div class="card">
+      <p style="margin:0 0 8px"><span id="netDot" class="dot"></span><span id="netTxt">النت شغال الآن</span></p>
+      <p class="note" style="margin:0 0 6px">كيف تجرّبها بدون نت:</p>
+      <ol class="steps" style="margin:0;padding-inline-start:20px">
+        <li>افتح هذه الصفحة مرة واحدة والنت شغال (هي الآن محفوظة على جوالك).</li>
+        <li>من قائمة كروم اختر «إضافة إلى الشاشة الرئيسية».</li>
+        <li>شغّل وضع الطيران، ثم افتح الأيقونة من الشاشة الرئيسية.</li>
+        <li>اكتب الرمز وحلّ الأسئلة الثلاثة.</li>
+      </ol>
+    </div>
+
+    <button class="primary" id="enterBtn">دخول التجربة</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hide">
+    <div class="card" id="qCard"></div>
+    <div class="bar"><div class="inner"><button class="primary" id="nextBtn">التالي</button></div></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hide">
+    <div class="card">
+      <p class="qnum">نتيجة التجربة</p>
+      <div class="score" id="scoreTxt">—</div>
+      <p class="note" id="scoreNote" style="text-align:center;margin-top:0"></p>
+      <p class="note" style="text-align:center;margin:12px 0 0">هذه الدرجة ظهرت على جهازك فقط. في النسخة الكاملة تظهر لك أنت، وتوصل نتيجتك أنت لاحقًا عندما يتوفر النت.</p>
+    </div>
+    <div class="card" id="review"></div>
+    <button class="ghost" id="againBtn">أعد التجربة</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CODE = "2027";
+
+  var QS = [
+    {
+      type: "mcq",
+      q: "ما معنى «sum» بالعربية؟",
+      opts: ["مجموع", "فرق", "حاصل ضرب", "خارج قسمة"],
+      ans: 0,
+      why: "sum = مجموع، وهو ناتج الجمع."
+    },
+    {
+      type: "mcq",
+      q: "ما المصطلح الإنجليزي لـ «العدد الأولي»؟",
+      opts: ["prime number", "composite number", "even number", "odd number"],
+      ans: 0,
+      why: "prime number = العدد الأولي، ما يقبل القسمة إلا على نفسه وعلى ١."
+    },
+    {
+      type: "letters",
+      q: "أكمل الحروف الناقصة: الشكل الرباعي الذي أضلاعه متساوية وزواياه قائمة.",
+      blank: "s _ u a r e",
+      ans: "square",
+      why: "square = مربع."
+    }
+  ];
+
+  var idx = 0, chosen = [], finished = false;
+
+  function $(id){ return document.getElementById(id); }
+  function show(id){
+    ["gate","quiz","result"].forEach(function(s){ $(s).classList.add("hide"); });
+    $(id).classList.remove("hide");
+    window.scrollTo(0,0);
+  }
+
+  function norm(s){
+    return String(s)
+      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\s+/g,"");
+  }
+
+  function net(){
+    var on = navigator.onLine;
+    $("netDot").className = "dot" + (on ? "" : " off");
+    $("netTxt").textContent = on ? "النت شغال الآن" : "بدون نت — والصفحة شغالة";
+  }
+  window.addEventListener("online", net);
+  window.addEventListener("offline", net);
+  net();
+
+  $("enterBtn").addEventListener("click", function(){
+    if (norm($("code").value) !== CODE){
+      $("codeErr").classList.remove("hide");
+      $("code").focus();
+      return;
+    }
+    $("codeErr").classList.add("hide");
+    idx = 0; chosen = []; finished = false;
+    render();
+    show("quiz");
+  });
+
+  function render(){
+    var q = QS[idx];
+    var h = '<p class="qnum">السؤال ' + (idx+1) + ' من ' + QS.length + '</p>';
+    h += '<p class="qtext">' + q.q + '</p>';
+
+    if (q.type === "mcq"){
+      q.opts.forEach(function(o, i){
+        var cls = "opt" + (chosen[idx] === i ? " sel" : "");
+        h += '<button class="' + cls + '" data-i="' + i + '">' + o + '</button>';
+      });
+    } else {
+      h += '<p style="text-align:center;margin:10px 0"><span class="blank">' + q.blank + '</span></p>';
+      h += '<input id="letters" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="اكتب الكلمة بالإنجليزي">';
+    }
+
+    $("qCard").innerHTML = h;
+
+    if (q.type === "mcq"){
+      Array.prototype.forEach.call($("qCard").querySelectorAll(".opt"), function(b){
+        b.addEventListener("click", function(){
+          chosen[idx] = parseInt(b.getAttribute("data-i"), 10);
+          Array.prototype.forEach.call($("qCard").querySelectorAll(".opt"), function(x){ x.classList.remove("sel"); });
+          b.classList.add("sel");
+        });
+      });
+    } else {
+      var inp = $("letters");
+      if (chosen[idx] != null) inp.value = chosen[idx];
+      inp.addEventListener("input", function(){ chosen[idx] = inp.value; });
+    }
+
+    $("nextBtn").textContent = (idx === QS.length - 1) ? "تسليم وإظهار الدرجة" : "التالي";
+  }
+
+  function answerOf(i){
+    var q = QS[i], a = chosen[i];
+    if (a == null || a === "") return "";
+    if (q.type === "mcq") return q.opts[a];
+    return String(a).trim().toLowerCase();
+  }
+
+  function isRight(i){
+    var q = QS[i], a = chosen[i];
+    if (q.type === "mcq") return a === q.ans;
+    return String(a == null ? "" : a).trim().toLowerCase().replace(/[^a-z]/g,"") === q.ans;
+  }
+
+  $("nextBtn").addEventListener("click", function(){
+    if (chosen[idx] == null || chosen[idx] === ""){
+      alert("اختر إجابة أو اكتب الكلمة قبل ما تكمّل.");
+      return;
+    }
+    if (idx < QS.length - 1){ idx++; render(); return; }
+    finish();
+  });
+
+  function finish(){
+    finished = true;
+    var right = 0, i;
+    for (i = 0; i < QS.length; i++) if (isRight(i)) right++;
+
+    $("scoreTxt").textContent = right + " من " + QS.length;
+    $("scoreNote").textContent = right === QS.length ? "ممتاز، كل الإجابات صحيحة." : (right === 0 ? "ما في إجابة صحيحة، جرّب مرة ثانية." : "راجع الأسئلة تحت.");
+
+    var rev = '<p class="qnum">مراجعة الإجابات</p>';
+    for (i = 0; i < QS.length; i++){
+      var q = QS[i], ok = isRight(i);
+      rev += '<div class="rev">';
+      rev += '<div>' + (i+1) + '. ' + q.q + '</div>';
+      rev += '<div style="color:' + (ok ? '#1e7d4f' : '#a3242b') + ';font-weight:600">إجابتك: ' + (answerOf(i) || "—") + (ok ? " ✓" : " ✗") + '</div>';
+      if (!ok) rev += '<div>الصحيح: <b>' + (q.type === "mcq" ? q.opts[q.ans] : q.ans) + '</b></div>';
+      rev += '<div class="note">' + q.why + '</div>';
+      rev += '</div>';
+    }
+    $("review").innerHTML = rev;
+    show("result");
+  }
+
+  $("againBtn").addEventListener("click", function(){
+    idx = 0; chosen = []; finished = false;
+    $("code").value = "";
+    show("gate");
+    net();
+  });
+
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
